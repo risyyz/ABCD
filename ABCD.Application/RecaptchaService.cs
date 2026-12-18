@@ -20,6 +20,10 @@ namespace ABCD.Application {
         }
 
         public async Task<bool> VerifyTokenAsync(string token) {
+            if (!_settings.Enabled) {
+                return true;
+            }
+
             if (string.IsNullOrWhiteSpace(_settings.ApiKey) || _settings.ApiKey.StartsWith("your", StringComparison.OrdinalIgnoreCase)) {
                 return true;
             }

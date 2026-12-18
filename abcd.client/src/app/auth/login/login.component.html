@@ -48,7 +48,7 @@
             </form>
 
             <!-- reCAPTCHA Badge Notice -->
-            <div class="has-text-centered is-size-7" style="margin-top: 1rem; color: #666;">
+            <div *ngIf="recaptchaEnabled" class="has-text-centered is-size-7" style="margin-top: 1rem; color: #666;">
               This site is protected by reCAPTCHA and the Google
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
               <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.

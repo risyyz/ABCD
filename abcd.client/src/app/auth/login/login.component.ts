@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Observable, of } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { RecaptchaService } from '../services/recaptcha.service';
 import { AuthService } from '../services/auth.service';
 import { NotificationService } from '../../shared/services/notification.service';
@@ -14,6 +16,7 @@ import { NotificationService } from '../../shared/services/notification.service'
 export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
   isLoading = false;
+  recaptchaEnabled = environment.recaptcha.enabled;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -50,12 +53,16 @@ export class LoginComponent implements OnInit {
     if (this.loginForm.valid) {
       this.isLoading = true;
       
-      // Execute reCAPTCHA v3
-      this.recaptchaService.execute('login').subscribe({
+      // Execute reCAPTCHA v3 (bypassed when disabled)
+      const token$: Observable<string> = this.recaptchaEnabled
+        ? this.recaptchaService.execute('login')
+        : of('');
+
+      token$.subscribe({
         next: (token: string) => {
           const { email, password } = this.loginForm.value;
 
-          this.authService.signIn({ email, password, recaptchaToken: token }).subscribe({
+          this.authService.signIn({ email, password, recaptchaToken: this.recaptchaEnabled ? token : undefined }).subscribe({
             next: (response) => {
               this.isLoading = false;
               if (response.requiresTwoFactor) {
