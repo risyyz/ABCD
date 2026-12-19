@@ -1,23 +1,86 @@
-<div *ngIf="isLoading" class="has-text-centered py-6">
-  <span class="has-text-grey">Loading…</span>
-</div>
-
-<div *ngIf="error" class="notification is-danger">{{ error }}</div>
-
-<ng-container *ngIf="!isLoading && !error">
-  <p *ngIf="searchQuery" class="is-size-7 has-text-grey mb-5">
-    Results for “<strong>{{ searchQuery }}</strong>”
-  </p>
-
-  <div *ngIf="posts.length === 0" class="has-text-centered py-6">
-    <p class="has-text-grey">{{ searchQuery ? 'No posts match your search.' : 'No posts yet.' }}</p>
+<section class="home-hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Learn software engineering</span>
+    <h1>Design Patterns<br>Made <span class="accent-word">Simple</span></h1>
+    <p>Learn the most important design patterns with real-world examples and clear explanations.</p>    
   </div>
+  <div class="hero-art puzzle-art" aria-hidden="true">
+    <svg viewBox="0 0 280 250">
+      <circle cx="140" cy="125" r="112" fill="#f5f8f5" />
+      <path d="M112 40h29c-2 17 7 25 19 23 12-2 16-13 10-24h30v39c-15-3-25 5-24 17 1 12 13 18 24 11v34h-38c4-15-4-25-16-25-12 0-19 12-12 25h-35v-38c-15 5-25-3-25-15 0-12 12-19 25-12V40z" fill="#587c67" />
+      <path d="M44 122h32c-3 14 5 23 17 22 11-1 17-12 11-22h32v35c-14-4-24 4-23 16 1 11 12 17 23 11v32H99c5-14-3-24-15-24-12 1-18 12-11 24H44v-35c-14 5-24-3-24-15 0-11 11-18 24-11v-33z" fill="#efc5ad" />
+      <path d="M148 143h31c-4 14 4 23 16 22 11-1 17-12 11-22h30v35c-14-4-24 4-23 16 1 11 12 17 23 11v32h-36c5-14-3-24-15-24-12 1-18 12-11 24h-26v-35c-14 5-24-3-24-15 0-11 11-18 24-11v-33z" fill="#dce8de" />
+      <path d="m236 24 8-19m13 36 17-13m-9 34 18-4" stroke="#587c67" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </div>
+</section>
 
-  <article *ngFor="let post of posts; let last = last" class="content mb-5">
-    <h2 class="title is-5">
-      <a [routerLink]="post.url">{{ post.title }}</a>
-    </h2>
-    <p class="is-size-7 has-text-grey">Published {{ post.dateLastPublished | date:'mediumDate' }}</p>
-    <hr *ngIf="!last" class="mt-5 list-divider" />
-  </article>
-</ng-container>
+<section class="section-block">
+  <div class="section-heading">
+    <h2>Explore Design Patterns</h2>
+  </div>
+  <div class="category-grid">
+    <a class="category-card" routerLink="/design-patterns/creational">
+      <span class="category-art sprout-art" aria-hidden="true">
+        <svg viewBox="0 0 100 80"><path d="M50 67V37M50 47C28 45 22 30 23 17c17 0 29 8 27 30ZM51 38C54 17 69 9 86 11c-1 18-12 29-35 27Z" fill="#9dbba2" stroke="#587c67" stroke-width="2" /><path d="M25 68h50" stroke="#d8e2d9" stroke-width="5" stroke-linecap="round" /></svg>
+      </span>
+      <h3>Creational</h3>
+      <p>Create objects in<br>flexible ways.</p>
+      <span class="card-link">Browse <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="category-card" routerLink="/design-patterns/structural">
+      <span class="category-art" aria-hidden="true">
+        <svg viewBox="0 0 100 80"><g fill="#91aa9a" stroke="#587c67" stroke-width="1.5"><path d="m50 8 17 10-17 10-17-10z" /><path d="M33 18v19l17 10V28z" /><path d="M67 18v19L50 47V28z" /><path d="m28 38 17 10-17 10-17-10z" /><path d="M11 48v18l17 10V58z" /><path d="M45 48v18L28 76V58z" /><path d="m72 38 17 10-17 10-17-10z" /><path d="M55 48v18l17 10V58z" /><path d="M89 48v18L72 76V58z" /></g></svg>
+      </span>
+      <h3>Structural</h3>
+      <p>Compose classes<br>and objects.</p>
+      <span class="card-link">Browse <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="category-card" routerLink="/design-patterns/behavioral">
+      <span class="category-art" aria-hidden="true">
+        <svg viewBox="0 0 100 80"><path d="M43 7h14l3 10 9 4 9-5 10 10-5 9 4 9 10 3v14l-10 3-4 9 5 9-10 10-9-5-9 4-3 10H43l-3-10-9-4-9 5-10-10 5-9-4-9-10-3V50l10-3 4-9-5-9 10-10 9 5 9-4z" transform="translate(4 -2) scale(.9)" fill="#587c67" /><circle cx="50" cy="42" r="15" fill="#fff" stroke="#587c67" stroke-width="5" /></svg>
+      </span>
+      <h3>Behavioral</h3>
+      <p>Define how objects<br>interact.</p>
+      <span class="card-link">Browse <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="learning-banner">
+  <div>
+    <h2>New to Design Patterns?</h2>
+    <p>Start with our beginner-friendly guide<br>and learn the basics step by step.</p>
+    <a class="primary-button" routerLink="/design-patterns/getting-started">Start Learning <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="learner-art" aria-hidden="true">
+    <svg viewBox="0 0 250 145">
+      <path d="M30 130h190" stroke="#b9c9bd" stroke-width="3" stroke-linecap="round" />
+      <path d="M93 39h116l-9 76H81z" fill="#e5ece7" stroke="#587c67" stroke-width="3" />
+      <path d="m110 96 25-25m-25 0 25 25m-25-12h36" stroke="#587c67" stroke-width="5" stroke-linecap="round" fill="none" />
+      <path d="M72 130h150" stroke="#587c67" stroke-width="7" stroke-linecap="round" />
+      <circle cx="42" cy="39" r="17" fill="#efc5ad" />
+      <path d="M23 38c2-25 36-30 42-5-9-7-17-8-26-2-5 4-9 7-16 7z" fill="#34443b" />
+      <path d="M18 64q24-20 49 0l13 63H10z" fill="#587c67" />
+      <path d="M44 69v30m0-18 18 14" stroke="#e7eee8" stroke-width="5" stroke-linecap="round" />
+      <path d="m15 18-8-8m38-6 2-10m20 26 9-6" stroke="#78967f" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </div>
+</section>
+
+<section class="section-block featured-section">
+  <div class="section-heading">
+    <h2>Featured Articles</h2>
+    <a class="text-link" routerLink="/design-patterns">Browse all articles <span aria-hidden="true">→</span></a>
+  </div>
+  <a class="featured-article" routerLink="/design-patterns/behavioral/strategy">
+    <span class="article-thumb" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M49 18c-18 0-27 13-27 30 0 13 8 22 20 22h25c10 0 17-8 17-18 0-12-9-20-21-20h-5c-3-9-6-14-9-14z" fill="#587c67" /><path d="M43 48c-7 0-12 6-12 13s5 12 12 12h29v8H29v-8c-6-3-9-9-9-16 0-12 9-21 22-21z" fill="#365844" /><path d="M50 19v15m-7-8h14" stroke="#fff" stroke-width="3" /></svg>
+    </span>
+    <span class="featured-copy">
+      <strong>The Strategy Pattern</strong>
+      <span>Learn how to encapsulate different algorithms and switch between them with ease.</span>
+    </span>
+    <span class="read-time">◷ &nbsp;8 min read</span>
+  </a>
+</section>

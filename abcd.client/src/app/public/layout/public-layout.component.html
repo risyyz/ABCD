@@ -1,40 +1,33 @@
-<header class="navbar" role="navigation" aria-label="main navigation">
-  <div class="container">
-    <div class="navbar-brand">
-      <a class="navbar-item brand" routerLink="/">A Bit of Code</a>
-      <form (ngSubmit)="onSearch()" class="navbar-search">
-        <input
-          class="navbar-search-input"
-          type="text"
-          [(ngModel)]="searchQuery"
-          name="searchQuery"
-          placeholder="Search…"
-          autocomplete="off" />
-        <button type="submit" class="navbar-search-btn" aria-label="Search">
-          <i class="fas fa-search"></i>
-        </button>
-      </form>
+<main class="site-shell">
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="A Bit of Code home">
+      <img class="brand-mark" src="navbar-brand.webp" alt="A Bit of Code logo" width="32" />
+      <span>A Bit of Code</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <!--<a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>-->
+      <!--<a routerLink="/about">About</a>-->
+      <!--add a search field-->
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" /><path d="m16 16 5 5" /></svg>
+      </button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="section">
-  <div class="container">
-    <router-outlet></router-outlet>
-  </div>
+  <main class="section">
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a routerLink="/about">About</a><a routerLink="/contact">Contact</a><a routerLink="/privacy">Privacy</a>
+    </nav>
+    <div class="social-links" aria-label="Social links"><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="GitHub">◉</a><a href="#" aria-label="LinkedIn">in</a></div>
+  </footer>
 </main>
-
-<footer class="footer">
-  <div class="container has-text-centered">
-    <p class="mb-2">
-      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      <span class="mx-3 has-text-grey-light">·</span>
-      <a routerLink="/about" routerLinkActive="is-active">About</a>
-      <span class="mx-3 has-text-grey-light">·</span>
-      <a routerLink="/contact" routerLinkActive="is-active">Contact</a>
-      <span class="mx-3 has-text-grey-light">·</span>
-      <a routerLink="/privacy" routerLinkActive="is-active">Privacy Policy</a>
-    </p>
-    <p class="is-size-7 has-text-grey">Build {{ buildNumber }} · Published {{ lastPublished }}</p>
-  </div>
-</footer>
