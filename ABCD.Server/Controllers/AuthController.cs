@@ -8,6 +8,7 @@ using FluentValidation;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 namespace ABCD.Server.Controllers {
@@ -16,15 +17,25 @@ namespace ABCD.Server.Controllers {
     public class AuthController : ControllerBase {
         private readonly IAuthService _authService;
         private readonly ITypeMapper _mapper;
+        private readonly IRecaptchaService _recaptchaService;
+        private readonly JwtSettings _jwtSettings;
 
-        public AuthController(IAuthService authService, ITypeMapper mapper) {
+        public AuthController(IAuthService authService, ITypeMapper mapper, IRecaptchaService recaptchaService, IOptions<JwtSettings> jwtSettings) {
             _authService = authService;
             _mapper = mapper;
-        }        
+            _recaptchaService = recaptchaService;
+            _jwtSettings = jwtSettings.Value;
+        }
 
         [HttpPost("sign-in")]
         public async Task<IActionResult> SignIn(SignInRequest signInRequest) {
             try {
+                // Verify reCAPTCHA token (skipped when not configured)
+                var isValidCaptcha = await _recaptchaService.VerifyTokenAsync(signInRequest.RecaptchaToken ?? string.Empty);
+                if (!isValidCaptcha) {
+                    return BadRequest("reCAPTCHA verification failed. Please try again.");
+                }
+
                 var credentials = _mapper.Map<SignInRequest, SignInCommand>(signInRequest);
                 var challenge = await _authService.SignIn(credentials);
                 return Ok(new { requiresTwoFactor = challenge.RequiresTwoFactor, email = challenge.Email });
@@ -40,7 +51,7 @@ namespace ABCD.Server.Controllers {
             try {
                 var command = _mapper.Map<VerifyTwoFactorRequest, VerifyTwoFactorCommand>(verifyRequest);
                 var result = await _authService.VerifyTwoFactor(command);
-                UpdateTokenCookies(result.JWT, result.RefreshToken, 60, 60);
+                UpdateTokenCookies(result.JWT, result.RefreshToken, _jwtSettings.TokenExpiryInMinutes, _jwtSettings.RefreshTokenExpiryInMinutes);
                 return Ok(new { success = true });
             } catch (ValidationException ex) {
                 return BadRequest(string.Join(" ", ex.Errors.Select(e => e.ErrorMessage)));
@@ -94,7 +105,7 @@ namespace ABCD.Server.Controllers {
                 };
 
                 var result = await _authService.RefreshToken(tokenRefreshCommand);
-                UpdateTokenCookies(result.JWT, result.RefreshToken, 30, 60);
+                UpdateTokenCookies(result.JWT, result.RefreshToken, _jwtSettings.TokenExpiryInMinutes, _jwtSettings.RefreshTokenExpiryInMinutes);
 
                 return Ok(new { success = true });
             } catch (ValidationException ex) {
