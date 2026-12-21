@@ -19,9 +19,11 @@ import { AiChatComponent } from './ai-chat/ai-chat.component';
 import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
 import { PostAutocompleteComponent } from './post-autocomplete/post-autocomplete.component';
 import { ChangePasswordDialogComponent } from '../auth/change-password-dialog/change-password-dialog.component';
+import { EditorShellComponent } from './editor-shell/editor-shell.component';
 
 @NgModule({
   declarations: [
+    EditorShellComponent,
     AiChatComponent,
     BibliographyFragmentComponent,
     BibliographyEntryDialogComponent,

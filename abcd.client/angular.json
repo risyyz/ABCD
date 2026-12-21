@@ -41,6 +41,11 @@
                 "glob": "**/*",
                 "input": "node_modules/monaco-editor",
                 "output": "assets/monaco"
+              },
+              {
+                "glob": "bulma-no-dark-mode.min.css",
+                "input": "node_modules/bulma/css/versions",
+                "output": "assets/bulma"
               }
             ],
             "styles": [
