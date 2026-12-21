@@ -213,11 +213,16 @@ h1, h2, h3, p {
   max-width: 290px;
 }
 
-  .hero-art svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+.hero-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+hr {
+  border-top: none;
+  border-bottom: 2px solid #dfe6e1;
+}
 
 .search-field {
   display: flex;
