@@ -8,9 +8,6 @@
   <header class="article-heading">
     <h1>{{ post.title }}</h1>
     <hr />
-    <p class="is-size-7 has-text-grey mb-5">
-      Published {{ post.dateLastPublished | date:'mediumDate' }}
-    </p>
   </header>
 
     <div *ngFor="let fragment of post.fragments" class="mb-5">
